@@ -35,7 +35,7 @@ def packet_callback(packet):
  count += 1
  print(f"Packet captured: {count}")
  packet.show()
-sniff_pack = scapy.sniff(count=10,prn=packet_callback, promisc=False)
+sniff_pack = scapy.sniff(count=10,prn=packet_callback, iface=input_face, promisc=False)
 for packet in sniff_pack:
   if scapy.Ether in packet:
    print("-------------------------------------------------------")
